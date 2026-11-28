@@ -1,0 +1,16 @@
+# Offline build: Docker Hub is unreachable on this host, so reuse a locally
+# available Python 3.12 image that already contains FastAPI/Pydantic/httpx.
+# On a normal network, switch BASE_IMAGE to python:3.12-slim and pip-install
+# fastapi, uvicorn, pydantic and httpx first.
+ARG BASE_IMAGE=langgenius/dify-api:1.9.0
+FROM ${BASE_IMAGE}
+
+WORKDIR /srv
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+COPY app ./app
+
+EXPOSE 8100
+ENTRYPOINT []
+CMD ["python", "-m", "uvicorn", "app.sandbox_service:app", "--host", "0.0.0.0", "--port", "8100"]

@@ -1,0 +1,208 @@
+{
+  "schema": "demo-site.v1",
+  "note": "演示语料。协研台、竞品A/B/C/D 及所有机构、数字均为虚构演示数据，不对应任何真实企业或产品。",
+  "site": {
+    "brand": "协研台",
+    "base_url": "https://demo.local"
+  },
+  "brands": [
+    {"name": "协研台", "aliases": ["协研台", "协研", "XYT 协作"], "is_self": true},
+    {"name": "竞品A", "aliases": ["竞品A", "竞品 A"], "is_self": false},
+    {"name": "竞品B", "aliases": ["竞品B", "竞品 B"], "is_self": false},
+    {"name": "竞品C", "aliases": ["竞品C", "竞品 C"], "is_self": false},
+    {"name": "竞品D", "aliases": ["竞品D", "竞品 D"], "is_self": false}
+  ],
+  "documents": [
+    {
+      "file": "owned/home.html",
+      "url": "https://demo.local/xieyantai/",
+      "title": "协研台 - 面向大学生课题组的任务与进度协作工具",
+      "source_type": "owned",
+      "authority": 0.62,
+      "published_days_ago": 18,
+      "brand": "协研台"
+    },
+    {
+      "file": "owned/features.html",
+      "url": "https://demo.local/xieyantai/features",
+      "title": "协研台产品功能：任务、文档、进度、里程碑与统计",
+      "source_type": "owned",
+      "authority": 0.6,
+      "published_days_ago": 40,
+      "brand": "协研台"
+    },
+    {
+      "file": "owned/scenarios-university.html",
+      "url": "https://demo.local/xieyantai/scenarios/university",
+      "title": "高校课题场景：协研台从开题到结题的协作方式",
+      "source_type": "owned",
+      "authority": 0.58,
+      "published_days_ago": 9,
+      "brand": "协研台"
+    },
+    {
+      "file": "owned/pricing.html",
+      "url": "https://demo.local/xieyantai/pricing",
+      "title": "协研台定价：免费版、团队版与学院版",
+      "source_type": "owned",
+      "authority": 0.55,
+      "published_days_ago": 25,
+      "brand": "协研台"
+    },
+    {
+      "file": "owned/cases.html",
+      "url": "https://demo.local/xieyantai/cases",
+      "title": "客户案例：三个高校课题组如何使用协研台",
+      "source_type": "owned",
+      "authority": 0.57,
+      "published_days_ago": 65,
+      "brand": "协研台"
+    },
+    {
+      "file": "owned/faq.html",
+      "url": "https://demo.local/xieyantai/help/faq",
+      "title": "协研台常见问题 FAQ：注册、任务、进度、导出与收费",
+      "source_type": "owned",
+      "authority": 0.56,
+      "published_days_ago": 4,
+      "brand": "协研台"
+    },
+    {
+      "file": "owned/about.html",
+      "url": "https://demo.local/xieyantai/about",
+      "title": "关于协研台：团队、理念与联系方式",
+      "source_type": "owned",
+      "authority": 0.5,
+      "published_days_ago": 110,
+      "brand": "协研台"
+    },
+    {
+      "file": "competitors/competitor-a/home.html",
+      "url": "https://demo.local/competitor-a/",
+      "title": "竞品A 项目管理平台：面向高校与科研团队",
+      "source_type": "competitor",
+      "authority": 0.95,
+      "published_days_ago": 150,
+      "brand": "竞品A"
+    },
+    {
+      "file": "competitors/competitor-a/scenario.html",
+      "url": "https://demo.local/competitor-a/scenario/university",
+      "title": "竞品A 高校课题管理解决方案",
+      "source_type": "competitor",
+      "authority": 0.9,
+      "published_days_ago": 135,
+      "brand": "竞品A"
+    },
+    {
+      "file": "competitors/competitor-b/home.html",
+      "url": "https://demo.local/competitor-b/",
+      "title": "竞品B 轻量协作：学生团队的任务与进度工具",
+      "source_type": "competitor",
+      "authority": 0.72,
+      "published_days_ago": 20,
+      "brand": "竞品B"
+    },
+    {
+      "file": "competitors/competitor-b/scenario.html",
+      "url": "https://demo.local/competitor-b/scenario",
+      "title": "竞品B 学生团队课题协作场景",
+      "source_type": "competitor",
+      "authority": 0.68,
+      "published_days_ago": 12,
+      "brand": "竞品B"
+    },
+    {
+      "file": "competitors/competitor-c/home.html",
+      "url": "https://demo.local/competitor-c/",
+      "title": "竞品C 项目协作软件官网",
+      "source_type": "competitor",
+      "authority": 0.5,
+      "published_days_ago": 55,
+      "brand": "竞品C"
+    },
+    {
+      "file": "competitors/competitor-c/scenario.html",
+      "url": "https://demo.local/competitor-c/scenario",
+      "title": "竞品C 课题管理功能介绍",
+      "source_type": "competitor",
+      "authority": 0.46,
+      "published_days_ago": 95,
+      "brand": "竞品C"
+    },
+    {
+      "file": "competitors/competitor-d/home.html",
+      "url": "https://demo.local/competitor-d/",
+      "title": "竞品D 企业级项目管理系统",
+      "source_type": "competitor",
+      "authority": 0.66,
+      "published_days_ago": 210,
+      "brand": "竞品D"
+    },
+    {
+      "file": "competitors/competitor-d/scenario.html",
+      "url": "https://demo.local/competitor-d/scenario",
+      "title": "竞品D 项目进度与任务分配方案",
+      "source_type": "competitor",
+      "authority": 0.62,
+      "published_days_ago": 180,
+      "brand": "竞品D"
+    },
+    {
+      "file": "third_party/zhihu-qa-tools.md",
+      "url": "https://demo.local/zhihu/answer/10001",
+      "title": "知乎问答：有没有适合大学生课题组的项目管理工具？",
+      "source_type": "qa",
+      "authority": 0.55,
+      "published_days_ago": 14
+    },
+    {
+      "file": "third_party/36kr-observe.md",
+      "url": "https://demo.local/36kr/2026/university-collab",
+      "title": "36氪观察：高校协作工具的下一站是课题管理",
+      "source_type": "media",
+      "authority": 0.74,
+      "published_days_ago": 33
+    },
+    {
+      "file": "third_party/jiemodui-practice.md",
+      "url": "https://demo.local/jiemodui/2026/lab-collab",
+      "title": "芥末堆：从开题到结题，课题组数字化协作的三种做法",
+      "source_type": "media",
+      "authority": 0.69,
+      "published_days_ago": 75
+    },
+    {
+      "file": "third_party/sspai-review.md",
+      "url": "https://demo.local/sspai/five-tools",
+      "title": "少数派：五款学生团队协作工具横向体验",
+      "source_type": "third_party",
+      "authority": 0.66,
+      "published_days_ago": 48
+    },
+    {
+      "file": "third_party/campus-bbs.md",
+      "url": "https://demo.local/bbs/thread/2026-88",
+      "title": "高校BBS：实验室任务分配和进度管理经验帖",
+      "source_type": "qa",
+      "authority": 0.42,
+      "published_days_ago": 7
+    },
+    {
+      "file": "third_party/industry-report.md",
+      "url": "https://demo.local/report/2026-edu-collab",
+      "title": "2026 高校数字化协作工具观察报告（演示数据）",
+      "source_type": "third_party",
+      "authority": 0.82,
+      "published_days_ago": 160
+    },
+    {
+      "file": "third_party/zhihu-xyt-review.md",
+      "url": "https://demo.local/zhihu/answer/10037",
+      "title": "知乎回答：协研台用起来怎么样？一个学期的真实记录",
+      "source_type": "qa",
+      "authority": 0.52,
+      "published_days_ago": 3
+    }
+  ]
+}

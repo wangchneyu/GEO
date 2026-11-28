@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEO 透镜平台 · 生成式引擎优化</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/widgets.css">
+  <link rel="stylesheet" href="css/charts.css">
+  <link rel="stylesheet" href="css/extra.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- ---------- 侧边导航 ---------- -->
+    <aside class="sidebar">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="40" y2="40">
+              <stop offset="0" stop-color="#5B7BFF"></stop>
+              <stop offset="1" stop-color="#8E6BFF"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#lg)"></rect>
+          <circle cx="18" cy="18" r="7" stroke="#fff" stroke-width="2.4"></circle>
+          <path d="M23 23l5.5 5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"></path>
+          <circle cx="18" cy="18" r="2.2" fill="#fff"></circle>
+        </svg>
+        <div class="brand-text">
+          <div class="brand-name">GEO 透镜平台</div>
+          <div class="brand-sub">生成式引擎优化</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav"><!-- 导航分组由 routes.js 配置、app.js 动态生成 --></nav>
+
+      <div class="side-foot">
+        <span class="ver-badge">实战版</span>
+        <button class="collapse-btn" id="collapseBtn" title="折叠 / 展开侧边栏"><span data-ico="collapseMini"></span></button>
+      </div>
+    </aside>
+
+    <!-- ---------- 主区域 ---------- -->
+    <div class="main">
+      <header class="topbar">
+        <div class="tb-left">
+          <div class="page-title" id="pageTitle">首页看板</div>
+          <div class="crumb" id="crumb">总览 / 首页看板</div>
+        </div>
+        <div class="tb-right">
+          <div class="dd" data-dd="workbench">
+            <button class="filter-btn" data-dd-toggle type="button" title="切换真实工作台">
+              <span class="sub">工作台</span><b id="wbLabel">加载中…</b><span class="caret" data-ico="down"></span>
+            </button>
+            <div class="dd-menu wide" id="wbMenu"></div>
+          </div>
+          <div class="dd" data-dd="engine">
+            <button class="filter-btn" data-dd-toggle type="button" title="按引擎筛选快照 / 指标维度">
+              <span class="sub">引擎</span><b id="engineLabel">全部引擎</b><span class="caret" data-ico="down"></span>
+            </button>
+            <div class="dd-menu" id="engineMenu"></div>
+          </div>
+          <div class="seg" data-seg="terminal" id="terminalSeg">
+            <button type="button" data-terminal="all" class="active">全部终端</button>
+            <button type="button" data-terminal="web">Web 端</button>
+            <button type="button" data-terminal="app">APP 端</button>
+          </div>
+          <span class="tb-divider"></span>
+          <div class="dd" data-dd="user">
+            <button class="user-chip" data-dd-toggle type="button" title="当前用户 / 退出登录">
+              <span class="uc-ico" data-ico="user"></span>
+              <span class="uc-text"><b id="userName">—</b><span id="userRole">加载中…</span></span>
+              <span class="caret" data-ico="down"></span>
+            </button>
+            <div class="dd-menu" id="userMenu">
+              <div class="dd-head" id="userEmail"></div>
+              <div class="dd-sep"></div>
+              <div class="dd-item" data-logout><span data-ico="logout"></span><span>退出登录</span></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="content"></main>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+  <div id="dialogRoot"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/routes.js"></script>
+  <script src="js/views-login.js"></script>
+  <script src="js/views-workspace.js"></script>
+  <script src="js/views-dashboard.js"></script>
+  <script src="js/views-monitor.js"></script>
+  <script src="js/views-monitor-more.js"></script>
+  <script src="js/views-snapshot.js"></script>
+  <script src="js/views-aiview.js"></script>
+  <script src="js/views-a4-common.js"></script>
+  <script src="js/views-diagnose.js"></script>
+  <script src="js/views-library.js"></script>
+  <script src="js/views-write.js"></script>
+  <script src="js/views-publish.js"></script>
+  <script src="js/views-attribution.js"></script>
+  <script src="js/views-hosted.js"></script>
+  <script src="js/views-audit.js"></script>
+  <script src="js/views-agent.js"></script>
+  <script src="js/views-intelligence.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data
+*.db
+*.sqlite3
+data/runtime/
+data/uploads/
+data/hosted_sites/
+data/retrofit_packages/
+
+# Tool artifacts & logs
+.screenshots/
+.tmp_parse/
+.tmp_*
+**/.tmp_*
+*.log
+.trae-html-share-packages/
+node_modules/
+docs/gemini_generated_video_*.mp4
+
+# OS
+.DS_Store
+Thumbs.db

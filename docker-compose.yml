@@ -1,0 +1,61 @@
+services:
+  db:
+    image: postgres:16
+    container_name: geo-pg
+    environment:
+      POSTGRES_USER: geo
+      POSTGRES_PASSWORD: geo
+      POSTGRES_DB: geo
+    ports:
+      - "5434:5432"
+    volumes:
+      - geo_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U geo -d geo"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  sandbox-engine:
+    build:
+      context: ./server
+      dockerfile: Dockerfile.sandbox-engine
+    container_name: geo-sandbox-engine
+    environment:
+      SANDBOX_LLM_ENABLED: "${SANDBOX_LLM_ENABLED:-0}"
+      SANDBOX_LLM_PROVIDER: "${SANDBOX_LLM_PROVIDER:-ollama}"
+      SANDBOX_LLM_MODEL: "${SANDBOX_LLM_MODEL:-qwen2.5:3b}"
+      SANDBOX_LLM_BASE_URL: "${SANDBOX_LLM_BASE_URL:-}"
+      SANDBOX_LLM_API_KEY: "${SANDBOX_LLM_API_KEY:-}"
+      OLLAMA_BASE_URL: "http://ollama:11434"
+    ports:
+      - "127.0.0.1:8100:8100"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/internal/health')",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+
+  ollama:
+    image: docker.m.daocloud.io/ollama/ollama:latest
+    container_name: geo-ollama
+    profiles: ["llm"]
+    environment:
+      OLLAMA_KEEP_ALIVE: "10m"
+    volumes:
+      - geo_ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  geo_pgdata:
+  geo_ollama_data:

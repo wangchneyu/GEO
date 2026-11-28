@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://geo.local/contracts/snapshot.v1.schema.json",
+  "title": "GEO Snapshot v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "run_id",
+    "question",
+    "engine",
+    "terminal",
+    "sample_index",
+    "answer",
+    "recommendations",
+    "citations",
+    "trace",
+    "engine_model",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "snapshot.v1"},
+    "snapshot_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "question": {"type": "string", "minLength": 1},
+    "engine": {"type": "string", "enum": ["engine_a", "engine_b", "engine_c", "engine_v"]},
+    "terminal": {"type": "string", "enum": ["web", "app"]},
+    "sample_index": {"type": "integer", "minimum": 0},
+    "answer": {"type": "string", "minLength": 1},
+    "engine_model": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["brand", "rank", "cited", "sentiment"],
+        "properties": {
+          "brand": {"type": "string", "minLength": 1},
+          "rank": {"type": "integer", "minimum": 1},
+          "cited": {"type": "boolean"},
+          "sentiment": {"type": "string", "enum": ["positive", "neutral", "negative"]}
+        }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["document_id", "chunk_id", "quote"],
+        "properties": {
+          "document_id": {"type": "string", "minLength": 1},
+          "chunk_id": {"type": "string", "minLength": 1},
+          "quote": {"type": "string", "minLength": 1},
+          "document_title": {"type": ["string", "null"]},
+          "document_url": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "trace": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "chunk_id",
+          "relevance",
+          "authority",
+          "freshness",
+          "structure",
+          "selected",
+          "cited"
+        ],
+        "properties": {
+          "chunk_id": {"type": "string", "minLength": 1},
+          "relevance": {"type": "number", "minimum": 0, "maximum": 1},
+          "authority": {"type": "number", "minimum": 0, "maximum": 1},
+          "freshness": {"type": "number", "minimum": 0, "maximum": 1},
+          "structure": {"type": "number", "minimum": 0, "maximum": 1},
+          "selected": {"type": "boolean"},
+          "cited": {"type": "boolean"},
+          "chunk_text": {"type": ["string", "null"]},
+          "document_title": {"type": ["string", "null"]},
+          "document_url": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

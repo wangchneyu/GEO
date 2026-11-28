@@ -1,0 +1,84 @@
+/* ============================================================
+   charts.css — 手写 SVG / CSS 图表的容器与配套样式
+   ============================================================ */
+
+/* ---------- 折线 / 面积图容器 ---------- */
+.chart { display: flex; gap: 8px; }
+.chart-y { position: relative; width: 32px; flex: 0 0 auto; }
+.chart-y span { position: absolute; right: 0; transform: translateY(-50%); font-size: 11px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.chart-box { position: relative; flex: 1; min-width: 0; height: 200px; }
+.chart-box.sm { height: 150px; }
+.chart-box.lg { height: 250px; }
+.chart-svg { width: 100%; height: 100%; display: block; }
+.chart-x { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-3); margin-top: 7px; padding-left: 40px; }
+.chart-x.center { justify-content: space-around; }
+
+/* ---------- 图例 ---------- */
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: var(--fs-aux); color: var(--text-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.legend .ln { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+
+/* ---------- 横向条形图 ---------- */
+.barlist { display: flex; flex-direction: column; gap: 14px; }
+.bar-item .bar-top { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--fs-body); margin-bottom: 6px; }
+.bar-item .bar-top .bl { color: var(--text-2); }
+.bar-item .bar-top .bv { color: var(--text-1); font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar-track { height: 10px; background: #EEF1F8; border-radius: var(--r-pill); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: var(--r-pill); transition: width var(--t-base); }
+
+/* ---------- 堆叠条 ---------- */
+.stack { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: #EEF1F8; }
+.stack i { display: block; height: 100%; }
+.stack-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: var(--fs-aux); color: var(--text-2); margin-top: 9px; }
+.stack-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+/* ---------- 环形图 ---------- */
+.donut-wrap { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+.donut { position: relative; flex: 0 0 auto; }
+.donut svg { display: block; }
+.donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.donut-center b { font-size: 24px; font-weight: 700; color: var(--text-1); line-height: 1.1; }
+.donut-center span { font-size: var(--fs-aux); color: var(--text-3); margin-top: 2px; }
+.donut-legend { display: flex; flex-direction: column; gap: 10px; }
+.donut-legend .dl { display: flex; align-items: center; gap: 8px; font-size: var(--fs-body); color: var(--text-2); }
+.donut-legend .dl i { width: 10px; height: 10px; border-radius: 3px; }
+.donut-legend .dl b { margin-left: auto; color: var(--text-1); font-variant-numeric: tabular-nums; }
+
+/* ---------- 热力格 ---------- */
+.heat { width: 100%; border-collapse: separate; border-spacing: 5px; }
+.heat th { font-weight: 500; color: var(--text-3); font-size: var(--fs-aux); padding: 4px; text-align: center; }
+.heat .rowh { text-align: right; font-weight: 600; color: var(--text-2); font-size: var(--fs-aux); padding-right: 6px; }
+.heat td { text-align: center; padding: 11px 6px; border-radius: 8px; font-variant-numeric: tabular-nums; font-size: var(--fs-body); font-weight: 600; transition: transform var(--t-fast); cursor: default; }
+.heat td:hover { transform: scale(1.05); }
+
+/* ---------- 迷你趋势 ---------- */
+.spark { display: block; }
+.spark-wrap { display: inline-flex; align-items: center; }
+.spark-inline { width: 90px; height: 30px; display: block; }
+
+/* ---------- 印象词云 ---------- */
+.cloud { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cloud span { padding: 3px 11px; border-radius: var(--r-pill); font-weight: 600; }
+.cloud .w1 { font-size: 15px; }
+.cloud .w2 { font-size: 14px; }
+.cloud .w3 { font-size: 12px; }
+.cloud .pos { color: var(--success); background: var(--success-soft); }
+.cloud .neg { color: var(--danger); background: var(--danger-soft); }
+.cloud .neu { color: var(--text-2); background: rgba(134, 144, 156, .12); }
+
+/* ---------- 色阶图例 ---------- */
+.colorscale { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-3); }
+.colorscale .cs-bar { width: 90px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, rgba(59, 91, 255, .1), rgba(59, 91, 255, .75)); }
+
+/* ---------- 大数字 ---------- */
+.big-num { font-size: 38px; font-weight: 700; line-height: 1.05; color: var(--text-1); font-variant-numeric: tabular-nums; }
+.big-num .u { font-size: 14px; font-weight: 500; color: var(--text-3); margin-left: 3px; }
+
+/* ---------- SVG 绘图辅助类（供 charts.js 生成的图元使用） ---------- */
+.g-line { stroke: var(--border); stroke-width: 1; }
+.g-line.dash { stroke-dasharray: 3 3; }
+.series-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.series-area { stroke: none; opacity: .08; }
+.bubble-dot { stroke: #fff; stroke-width: 1.5; opacity: .82; }
+.svg-axis { fill: var(--text-3); font-size: 9px; }
+.bar-val { fill: var(--text-2); font-size: 9px; font-weight: 600; }
